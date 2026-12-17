@@ -1,0 +1,67 @@
+{
+  "case": "DFG 2D-2 Re=100 transient cylinder",
+  "representation": "staircase/masked (cell-centre mask), not body-fitted",
+  "status": "config-only comparison material; no fabricated results",
+  "geometry": {
+    "channel": [
+      2.2,
+      0.41
+    ],
+    "cylinder_diameter": 0.1,
+    "cylinder_center": [
+      0.2,
+      0.2
+    ],
+    "reference": "DFG/Turek benchmark geometry"
+  },
+  "material": {
+    "rho": 1.0,
+    "nu": 0.001,
+    "u_mean": 1.0,
+    "re": 100
+  },
+  "boundary_conditions": {
+    "inlet": "parabolic profile, peak 1.5 m/s, mean 1.0 m/s, H=0.41 m",
+    "outlet": "prescribed pressure outlet (approximation noted in manuscript)",
+    "walls": "no-slip",
+    "cylinder": "no-slip (staircase/mask representation)"
+  },
+  "time": {
+    "scheme": "BDF2/backward",
+    "dt": 0.005,
+    "window": "reported developed window (~15 shedding cycles as reported)"
+  },
+  "solver": {
+    "coupling": "PIMPLE",
+    "convection": "central (as reported for common comparison)",
+    "pressure_correctors": "as reported",
+    "outer_correctors": "as reported",
+    "notes": "Settings as reported for common staircase comparison; see manuscript/reviewer notes for exact reported configuration and limitations."
+  },
+  "resolutions_reported": [
+    {
+      "label": "220x41",
+      "cells_fluid": null
+    },
+    {
+      "label": "330x62",
+      "cells_fluid": null
+    },
+    {
+      "label": "440x82",
+      "cells_fluid": 35764,
+      "note": "finest reported"
+    }
+  ],
+  "limitations": [
+    "Staircase/masked cylinder is not body-fitted; representation differs from curved-wall boundary-conforming meshes.",
+    "Prescribed-pressure outlet is an approximation to benchmark natural/do-nothing outlet.",
+    "Force estimator differences may exist relative to native patch-force libraries.",
+    "No grid-independence claim from this comparison alone."
+  ],
+  "sources": [
+    "papers/PER_CASE_CONFIGURATION_DETAILS.md",
+    "papers/REVIEWER_RESPONSE_NOTES.md",
+    "https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark2_re100.html"
+  ]
+}

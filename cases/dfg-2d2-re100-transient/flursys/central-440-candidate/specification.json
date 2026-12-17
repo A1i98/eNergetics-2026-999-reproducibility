@@ -1,0 +1,12 @@
+{
+  "nx": 440,
+  "ny": 82,
+  "dt": 0.005,
+  "end": 30,
+  "scheme": "central",
+  "time_scheme": "backward",
+  "outer_correctors": 3,
+  "cpu": 1,
+  "performance_excluded": true,
+  "binary_sha256": "c8a52bcc543ba347231ce928577cb0ee97701b9656ccaad2fa2d412263d01dca"
+}

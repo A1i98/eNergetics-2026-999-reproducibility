@@ -1,0 +1,1 @@
+flursys cavity --nx {32,64,128} --ny {32,64,128} --lid-velocity 1.0 --reynolds 100 --coupling simplec --convection upwind --pressure-solver pcg-mg --pressure-tol 1e-12 --pressure-iters 2000 --steady-tol 1e-9 --minimum-steps 10 --velocity-relax 0.7 --pressure-relax 0.3 --threads 1

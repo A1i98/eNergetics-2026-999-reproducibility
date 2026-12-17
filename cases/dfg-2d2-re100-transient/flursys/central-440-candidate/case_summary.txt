@@ -1,0 +1,31 @@
+Case: Cylinder Flow Re=100
+Method: finite volume, staggered grid, Pimple
+Grid: 440 x 82
+Domain: 2.2 x 0.41
+dx: 0.005
+dy: 0.005
+rho: 1
+nu: 0.001
+dt: 0.005
+time_stepping: fixed, dt=0.005
+t_end: 30
+max_steps: 6000
+cpu_threads: 1
+convection: Central
+coupling: Pimple
+multigrid_aggregation: shared-face-area
+multigrid_controls: MultigridOptions { smoother: DicGaussSeidel, residual_norm: AbsoluteL2, pre_sweeps: 0, post_sweeps: 2, finest_sweeps: 1, sweep_level_multiplier: 1, max_sweeps: 4, coarsest_cells: 10, max_levels: 64, merge_levels: 2, krylov_dimension: 4, coarse_solver: PcgDic, coarse_absolute_tolerance: 1e-12, coarse_relative_tolerance: 0.01, coarse_max_iterations: 500, scale_correction: true, profile: false }
+time_scheme: Backward
+outer_correctors: 3
+pressure_correctors: 2
+momentum_absolute_tolerance: 0.00000001
+pressure_absolute_tolerance: 0.000001
+first_pressure_relative_tolerance: 0.01
+final_pressure_relative_tolerance: 0
+multigrid_smoothing_steps: 1
+algebraic_multigrid: MultigridOptions { smoother: DicGaussSeidel, residual_norm: AbsoluteL2, pre_sweeps: 0, post_sweeps: 2, finest_sweeps: 1, sweep_level_multiplier: 1, max_sweeps: 4, coarsest_cells: 10, max_levels: 64, merge_levels: 2, krylov_dimension: 4, coarse_solver: PcgDic, coarse_absolute_tolerance: 1e-12, coarse_relative_tolerance: 0.01, coarse_max_iterations: 500, scale_correction: true, profile: false }
+pressure_solver: Gamg
+velocity_relaxation: 1
+pressure_relaxation: 1
+energy_model: Off
+buoyancy_model: Off

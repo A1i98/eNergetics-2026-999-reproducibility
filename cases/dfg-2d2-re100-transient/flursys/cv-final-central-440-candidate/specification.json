@@ -1,0 +1,20 @@
+{
+  "nx": 440,
+  "ny": 82,
+  "dt": 0.005,
+  "end": 30,
+  "scheme": "central",
+  "time_scheme": "backward",
+  "outer_correctors": 3,
+  "cpu": 2,
+  "performance_excluded": true,
+  "binary_sha256": "873ab403f7a7400a85964a9b3d09970ccd1223ba1b4fe6bac51f92270b6da293",
+  "wall_boundary_sample_fix": true,
+  "control_volume_force_monitor": true,
+  "control_volume_extents": [
+    1.25,
+    1.5
+  ],
+  "final_force_observer": true,
+  "before_case": "benchmarks/cylinder-final-2026-10-18/central-440"
+}

@@ -1,0 +1,16 @@
+OpenFOAM v2606
+blockMesh + simpleFoam
+SIMPLEC (consistent yes), upwind
+p: PCG/DIC
+U: smoothSolver/symGaussSeidel
+relaxation: p 0.3, U 0.7
+iterations: 5
+mesh: structured N x N x 1 cavity
+
+FLURSYS (workbench headless project mesh/solve)
+SIMPLEC, upwind
+relaxation: p 0.3, U 0.7
+serial backend, 1 thread
+nu=0.01 m^2/s
+outer iterations: 5
+mesh: triangular cavity
